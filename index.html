@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#21120d">
+  <meta name="description" content="Page by Paige — a cozy, interactive portfolio desk for a multidisciplinary digital artist.">
+  <title>Page by Paige — A creative's corner</title>
+  <script>
+    // Establish the viewport scale before the first scene paint or asset load.
+    (() => {
+      const fit = () => document.documentElement.style.setProperty('--scene-scale', Math.min(innerWidth / 2048, innerHeight / 1152));
+      fit();
+      addEventListener('resize', fit, {passive:true});
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#browseButton">Browse the portfolio</a>
+  <main id="deskApp">
+    <header class="site-header">
+      <button class="wordmark" id="homeButton" aria-label="Page by Paige, about the artist">
+        <span class="wordmark-title">Page <i>by</i> Paige<span class="wordmark-star">✧</span></span>
+        <span class="wordmark-subtitle">A MULTIDISCIPLINARY CREATIVE’S CORNER</span>
+      </button>
+      <nav class="top-nav" aria-label="Portfolio navigation">
+        <button class="text-button about-button" id="aboutButton">Meet Paige <span aria-hidden="true">↗</span></button>
+        <button class="glass browse-button" id="browseButton"><span class="grid-icon" aria-hidden="true">▦</span> Browse work</button>
+      </nav>
+    </header>
+
+    <section class="scene-viewport" aria-label="Paige’s cozy creative desk">
+      <div class="scene" id="scene">
+        <canvas id="windowCanvas" class="window-media" width="984" height="810" aria-hidden="true"></canvas>
+        <video id="windowVideo" class="window-media real-video" muted autoplay loop playsinline aria-label="Seasonal window scenery"></video>
+        <img class="desk-image" src="assets/desk.png" alt="A dark walnut desk and empty shelves framing a large window, seen from a wider view." draggable="false">
+        <video id="laptopVideo" class="laptop-video" src="assets/laptop-steep-dreams.mp4" muted autoplay loop playsinline aria-label="Steep Dreams video"></video>
+        <div class="laptop-glass" aria-hidden="true"></div>
+        <div id="objects" class="objects"></div>
+<img class="papers-scene" src="assets/papers.webp" alt="Stack of papers" draggable="false" style="position:absolute;inset:0;width:2048px;height:1152px;z-index:4;pointer-events:none;user-select:none;transform:translate(-70px,45px)">
+<img class="notebook-scene" src="assets/notebook.webp" alt="Open sketchbook and pencil" draggable="false" style="position:absolute;inset:0;width:2048px;height:1152px;z-index:4;pointer-events:none;user-select:none;transform:translate(-50px,55px)">
+        <button id="portraitSource" class="portrait-source" aria-label="About Me"><img src="assets/portrait-shelf.webp" alt="Paige in an antique gold frame" draggable="false"></button>
+        <button id="scruffySource" class="portrait-source" aria-label="Scruffy Doo"><img src="assets/scruffy-shelf.webp" alt="Scruffy Doo in an antique gold frame" draggable="false"></button>
+        <img class="ivy-foreground" src="assets/ivy.webp" alt="" aria-hidden="true" draggable="false">
+        <div class="candle-scene" aria-hidden="true">
+          <div class="candle-wall-light"></div><div class="candle-reflection"></div><div class="candle-contact"></div>
+          <img class="candle-body" src="assets/candle.webp" alt="" draggable="false">
+          <img class="candle-flame" src="assets/candle.webp" alt="" draggable="false">
+          <div class="candle-halo"></div>
+        </div>
+        <div class="coffee-steam" aria-hidden="true">
+          <svg viewBox="-60 -160 260 360" width="260" height="360" fill="none">
+            <defs><filter id="steam-soft" filterUnits="userSpaceOnUse" x="-60" y="-160" width="260" height="360"><feGaussianBlur stdDeviation="3.2"/></filter><linearGradient id="steam-fade" x1="0" y1="1" x2="0" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#fff5df" stop-opacity="0"/><stop offset=".25" stop-color="#fff5df" stop-opacity=".65"/><stop offset=".65" stop-color="#f5eee4" stop-opacity=".32"/><stop offset="1" stop-color="#f5eee4" stop-opacity="0"/></linearGradient></defs>
+            <g filter="url(#steam-soft)">
+              <path class="steam-wisp wisp-one" d="M59 175 C43 150 81 133 64 110 S39 78 60 49 S83 24 72 5" stroke="url(#steam-fade)" stroke-width="9" stroke-linecap="round"/>
+              <path class="steam-wisp wisp-two" d="M77 175 C96 151 60 130 83 104 S105 68 86 47 S64 19 87 3" stroke="url(#steam-fade)" stroke-width="6" stroke-linecap="round"/>
+              <path class="steam-wisp wisp-three" d="M67 175 C76 152 49 130 55 105 S88 70 71 45 S48 19 62 4" stroke="url(#steam-fade)" stroke-width="12" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <div class="welcome-note" id="welcomeNote"><p>A little room.<br><em>A world of ideas.</em></p><span>MAKE YOURSELF AT HOME.</span></div>
+    <div class="tooltip" id="objectTooltip" role="tooltip" hidden></div>
+
+    <footer class="desk-footer">
+      <div class="season-controls glass">
+        <span class="season-glyph" id="seasonGlyph" aria-hidden="true">❧</span>
+        <label class="visually-hidden" for="seasonSelect">Window season</label>
+        <select id="seasonSelect"><option value="autumn">Autumn</option><option value="winter">Winter</option><option value="spring">Spring</option><option value="summer">Summer</option></select>
+        <span class="control-divider"></span>
+        <button id="motionButton" aria-label="Pause ambient motion" aria-pressed="false" title="Pause ambient motion">Ⅱ</button>
+      </div>
+      <p class="explore-hint"><span aria-hidden="true">✧</span><span class="desktop-hint">Hover to discover. Click to explore.</span><span class="touch-hint">Your creative library is one tap away.</span></p>
+      
+    </footer>
+  </main>
+
+  <dialog class="reader-dialog" id="readerDialog" aria-labelledby="readerTitle">
+    <div class="modal-eyebrow" id="readerEyebrow">FROM THE BOOKSHELF</div>
+    <h1 class="visually-hidden" id="readerTitle"></h1>
+    <button class="glass icon-button close-button" id="closeReader" aria-label="Close and return to the desk">×</button>
+    <div class="reader-stage" id="readerStage"></div>
+    <div class="reader-bottom" id="readerBottom">
+      <div class="reader-navigation" id="readerNavigation">
+        <button class="glass icon-button" id="prevPage" aria-label="Previous pages">←</button>
+        <span class="page-indicator" id="pageIndicator" aria-live="polite">Cover</span>
+        <button class="glass icon-button" id="nextPage" aria-label="Open the book">→</button>
+      </div>
+      
+      <span class="reader-help" id="readerHelp">Click the cover or use the arrow to open.</span>
+    </div>
+    <input type="file" id="coverInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+  </dialog>
+
+  <dialog class="index-dialog panel-dialog" id="indexDialog" aria-labelledby="indexTitle">
+    <button class="glass icon-button panel-close" data-close="indexDialog" aria-label="Close portfolio index">×</button>
+    <span class="eyebrow">THE DESK INDEX</span>
+    <h2 id="indexTitle">A few ways<br><i>to see the world.</i></h2>
+    <p class="panel-intro">Pick a collection, or return to the desk and follow your curiosity.</p>
+    <div id="indexBooks" class="index-list"></div>
+    <span class="eyebrow index-subheading">THE DVD SHELF</span>
+    <div id="indexDvds" class="index-list compact"></div>
+    
+  </dialog>
+
+  <dialog class="about-dialog panel-dialog" id="aboutDialog" aria-labelledby="aboutTitle">
+    <button class="glass icon-button panel-close" data-close="aboutDialog" aria-label="Close about Paige">×</button>
+    <span class="eyebrow">THE PERSON BEHIND THE PAGES</span>
+    <h2 id="aboutTitle">Hi, I’m Paige.<br><i>I make things.</i></h2>
+    <p class="about-lead">A multidisciplinary digital artist with a love for thoughtful design and worlds you can get lost in.</p>
+    <p>I work across graphic design, branding, marketing, environmental modeling, video editing, and more. Page by Paige is my little corner of the internet—a place to open a book, and get to know my work.</p>
+    <div class="about-tags"><span>Graphic design</span><span>Branding</span><span>Marketing</span><span>3D environments</span><span>Video & motion</span></div>
+    <div class="about-divider"></div>
+    <span class="eyebrow">A NOTE ABOUT THIS PROTOTYPE</span>
+    <p class="small-copy">The purple illustration book features my finished cover design. The remaining covers, collection pages, certificate cards are previews while I assemble the portfolio.</p>
+    <button class="glass return-button" data-close="aboutDialog">Back to the desk <span aria-hidden="true">↙</span></button>
+  </dialog>
+  <dialog id="portraitDialog" class="portrait-dialog" aria-labelledby="portraitTitle">
+    <button id="portraitClose" class="glass icon-button portrait-close" aria-label="Close About Me">×</button>
+    <div class="portrait-layout"><img id="portraitFull" src="assets/portrait-full.webp" alt="Paige in her complete antique gold frame">
+    <img id="portraitBio" src="assets/portrait-bio.webp" alt="" aria-hidden="true">
+    <article id="portraitInfo" class="portrait-info" inert>
+      <span class="eyebrow">THE PERSON BEHIND THE PAGES</span><h2 id="portraitTitle">Hi, I’m Paige.<br><i>I make things.</i></h2>
+      <h3>Biography</h3><p>I am a multidisciplinary digital artist and designer working across graphic design, branding, marketing, environmental modeling, and video editing. My creative journey has taken me beyond traditional design, from winning a countywide poetry contest in high school to becoming the first student director of a theatrical production at my school. I also delivered a TED Talk titled <i>Everything You Want Already Exists</i>, exploring how upcycling and thrifting can make fashion more sustainable and keep clothing out of landfills. That passion led me to create <i>Ephemeral Threads</i>, my own sustainable clothing brand dedicated to reimagining secondhand garments. Page by Paige brings these diverse creative interests together in one immersive space.</p>
+      <h3>What I’m passionate about</h3><p>I love bringing storytelling, visual design and interactive experiences together to create immersive worlds. My interests span illustration, branding, film, game design and sustainable apparel.</p>
+      <h3>Education</h3><p>I earned my Bachelor’s in Communication Design from California State University, Monterey Bay, with a concentration in Game Design and Interactive Media and minors in Cinematic Arts &amp; Technology and Visual Public Arts. I received the Dean’s Medal from CSUMB and was a member of the National Honor Society during college.</p>
+    </article></div></dialog>
+  <dialog id="scruffyDialog" class="portrait-dialog" aria-labelledby="scruffyTitle">
+    <button id="scruffyClose" class="glass icon-button portrait-close" aria-label="Close Scruffy Doo">×</button>
+    <div class="portrait-layout"><img id="scruffyFull" src="assets/scruffy-full.webp" alt="Scruffy in his complete antique gold frame">
+    <img id="scruffyBio" src="assets/scruffy-bio.webp" alt="" aria-hidden="true">
+    <article id="scruffyInfo" class="portrait-info" inert>
+      <h2 id="scruffyTitle">Scruffy Doo</h2><p>Scruffy Doo has been my best friend and design confidante for well over 18 years. His story began with his mother, whom I rescued before he came into my life. These days, he enjoys lounging behind me while I work, keeping me company through every creative project, and drinking an impressive amount of water.</p>
+    </article></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="content.js"></script>
+  <script src="objects.js"></script>
+  <script src="media.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

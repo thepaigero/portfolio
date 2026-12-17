@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1530" height="2175" viewBox="0 0 1530 2175">
+<title>DVD case back cover (optional) — Page by Paige</title>
+<desc>Editable digital template. Add artwork in USER ARTWORK. Hide the GUIDES layer before exporting a PNG at the original pixel dimensions. Panel boundaries are digital mapping guides, not print production marks.</desc>
+<g inkscape:groupmode="layer" inkscape:label="USER ARTWORK" id="USER-ARTWORK"><rect id="background" x="0" y="0" width="1530" height="2175" fill="#ffffff"/></g>
+<g inkscape:groupmode="layer" inkscape:label="GUIDES — HIDE BEFORE EXPORT" id="GUIDES-HIDE-BEFORE-EXPORT" font-family="Arial, Helvetica, sans-serif" fill="#334355">
+<rect x="0.5" y=".5" width="1529" height="2174" fill="none" stroke="#9da9b8" stroke-width="2"/>
+<rect x="90" y="90" width="1350" height="1995" rx="2" fill="#f6f8fb" fill-opacity=".6" stroke="#e45a93" stroke-width="3" stroke-dasharray="18 14"/>
+<g text-anchor="middle"><text x="765.0" y="992.5" font-size="50" letter-spacing="9">PAGE BY PAIGE</text><text x="765.0" y="1097.5" font-size="90">BACK COVER</text><text x="765.0" y="1187.5" font-size="42">1530 × 2175 px</text><text x="765.0" y="1262.5" font-size="31" fill="#a4446a">Dashed boundary: 90px safe area</text><text x="765.0" y="2025" font-size="27" fill="#66768a">Hide GUIDES before export · Keep artwork at full size</text></g>
+</g></svg>

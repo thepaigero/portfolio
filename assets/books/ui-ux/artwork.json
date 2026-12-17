@@ -1,0 +1,28 @@
+{
+  "source": "bc11.webp",
+  "canvas": [
+    2048,
+    1309
+  ],
+  "panels": {
+    "back": [
+      0,
+      0,
+      921,
+      1309
+    ],
+    "spine": [
+      921,
+      0,
+      1127,
+      1309
+    ],
+    "cover": [
+      1127,
+      0,
+      2048,
+      1309
+    ]
+  },
+  "note": "Pixel crops; original full-wrap retained unchanged."
+}

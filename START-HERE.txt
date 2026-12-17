@@ -1,0 +1,82 @@
+PAGE BY PAIGE — WALNUT PROTOTYPE + DESIGNER KIT
+
+1. Open Page-by-Paige.html in Chrome, Safari, Edge, or Firefox.
+   This is a working local prototype, not a published website.
+   It runs without installation, a server, an account, or an internet connection.
+
+2. Open DESIGN-GUIDE.html for the artwork sizes and illustrated instructions.
+
+3. Start with the three SVG templates in asset-templates:
+     book-front.svg   (1600 × 2200 px)
+     book-spine.svg   (240 × 2200 px)
+     book-page.svg    (1600 × 2200 px; use it twice for two pages)
+   Each template has USER ARTWORK and GUIDES — HIDE BEFORE EXPORT layers.
+   Export your finished artwork as full-size RGB/sRGB PNG files.
+   Keep your editable design files too.
+
+4. Return one cover, one matching spine, and two pages in this conversation.
+   I can integrate them and check the complete interaction with you.
+   You do not need to edit or understand the code.
+
+YOUR FIRST FINISHED COVER
+The purple book at the far left now uses your Digital Art & Illustrative Works
+artwork on its front and spine. Hover to see the lean, click to enlarge the cover,
+and use the arrows to open the sample pages. Your original full wrap, exact
+panel crops, and back-cover artwork are included in assets/books/digital-art.
+The printed art keeps its supplied proportions and full ornamental borders.
+
+HOW TO EXPLORE
+• Hover a labeled book or DVD spine. After a moment its title appears.
+• Click it to bring the cover forward. Use glass arrows to open/turn book pages.
+• Click a DVD case again to reveal the certificate layout.
+• Close with X or Escape to send the object back to its shelf.
+• The TV’s upper knob changes channels; the lower knob turns it on/off.
+• The season control changes the window scenery. The pause control stops motion.
+• “Browse work” provides larger controls for every collection, including on phones.
+• On a phone, swipe or tap the arrows to turn pages.
+• “Try your own cover” loads an image temporarily, on your device, for this session.
+  Reloading resets that trial. Send the file back here for permanent integration.
+
+WHAT IS DEMONSTRATION CONTENT
+The background is your wider dark walnut desk image. Books and cases are
+registered to their furniture positions in the wider view. All twelve DVD cases
+share the same height, width, and depth, including the decorative cases. The upright books and DVD cases
+are separate, shaded 3D placeholder objects. The purple illustration cover is your finished artwork. Other covers, the page art,
+certificate cards, and TV graphics are samples. The television is a separate
+layer from your furnished reference. The window is a procedural
+animated landscape, ready to be replaced with seasonal video. The TV currently
+uses generated motion graphics, ready to be replaced with your actual clips.
+No real certificates or qualifications have been invented.
+
+REALISM / FINAL ASSETS
+Your clean background is now in place. The independent book and DVD geometry
+supplies real visible faces, thickness, shading, and perspective. Hovering gently tips
+each object around its base while it remains between its neighbors. Books show
+readable front spines and pale page edges toward the window. DVD cases recede
+to the left with their own shelf perspective. Closing returns an object to rest.
+The front book stack has been removed.
+
+The artwork templates and dimensions are unchanged. Send flat front covers
+and matching spine artwork using the existing templates. No additional scene
+cleanup, perspective drawing, or animation is needed from you. I will map your
+artwork onto the objects and handle the website integration.
+
+The page turn is a short transition between readable spreads, not a 3D paper
+simulation. Once the first real book is approved we can refine that animation.
+
+CONTENTS
+Page-by-Paige.html       Ready-to-open, self-contained prototype
+DESIGN-GUIDE.html        Illustrated asset guide
+asset-templates/        Editable SVG design templates
+index.html              Editable source entry point
+styles.css              Styling
+content.js              Content and asset map
+app.js                  Interactive books, DVDs, navigation, and cover trials
+media.js                Demonstration window and TV scenes
+objects.js              Independent shaded books/cases and perspective motion
+assets/desk.png         Your cleared desk background
+assets/television.png   Independent TV layer from the furnished reference
+build.py                Optional tool to rebuild the self-contained HTML
+
+The source is plain HTML, CSS, and JavaScript with no framework or dependencies.
+The actual website can be hosted later once its real content is ready.
